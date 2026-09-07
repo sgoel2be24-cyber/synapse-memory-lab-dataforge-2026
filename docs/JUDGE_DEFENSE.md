@@ -70,25 +70,23 @@ The trained projection matrices would be slow parameters. Here they are seeded r
 
 ## Derivation 3: what Lab 2 actually compares
 
-For each earlier position, the lab forms one shared raw similarity:
+Each position `i` in the fixed 16-token sequence gets a deterministic unit key `k_i` in `R^12` (seeded, salt 17) and a deterministic unit value `v_i` in `R^8` (seeded, salt 53). For the chosen query position `t`, the lab evaluates the same causal decayed linear-attention output in two ways:
 
 ```text
-a_tau = u_t dot x_tau
+recurrent:  S_i = gamma S_(i-1) + k_i outer v_i  for i <= t,  then  r_t = k_t^T S_(t-1)
+history:    r_t = sum_(tau<t) gamma^(t-1-tau) (k_t dot k_tau) v_tau
 ```
 
-The top profile is:
+The displayed metric is the maximum absolute component error between these two output vectors; it should stay at floating-point noise for every query position and decay setting. That error readout is the live correctness check.
+
+A third output applies causal softmax to the same history as a deliberately non-equivalent contrast:
 
 ```text
-soft_tau = softmax(a_tau / 0.1)
+w_tau    = softmax over tau<t of (k_t dot k_tau) / sqrt(12)
+r_t^soft = sum_(tau<t) w_tau v_tau
 ```
 
-The bottom profile is:
-
-```text
-syn_tau proportional-to max(0, a_tau gamma^(t-1-tau))
-```
-
-Lab 2 does not plot these per-position profiles. It computes the full value output in two ways: a fixed recurrent state and an explicit sum over prior keys and values. Their maximum absolute component error is the live correctness check. A third output applies causal softmax to the same history as a deliberately non-equivalent contrast.
+Lab 2 does not plot per-position attention profiles; it compares full value-output vectors. Softmax's exponential normalization changes the operation, so the third series is labeled as a contrast and is not expected to match.
 
 Why retain history in the oracle? It gives a transparent reference implementation, while the fixed aggregate `sigma` does not retain exact token identities or expose a free attention map. `BDHCell.retrievalWeights` is empty by design. What is proven locally is equality between two implementations of the same causal decayed linear-attention operation within floating-point tolerance—not equality to softmax or to every detail of full BDH.
 
@@ -109,7 +107,7 @@ vhat_j = k_j^T sigma
 
 Unit keys make the first coefficient approximately one. The remaining sum is cross-talk. With few near-orthogonal random keys, cross-talk is small. As load grows relative to dimension, cross terms accumulate, cosine to the true value falls, and wrong-value similarity becomes more prominent.
 
-The code calls recall successful when the retrieved vector's nearest stored value is the correct value. The plotted curve averages three deterministic seeds and also reports the strongest incorrect cosine competitor. These choices are disclosed and reproducible.
+The code calls recall successful when the retrieved vector's nearest stored value is the correct value. The plotted curve averages three deterministic seeds and reports the per-cue strongest incorrect cosine, averaged over cues and seeds. These choices are disclosed and reproducible.
 
 This derivation supports a qualitative failure mode for fixed associative state. It does not establish the capacity of a trained nonlinear BDH model.
 
@@ -176,7 +174,7 @@ It permits an unbounded number of processing steps without adding one state slot
 
 ### “Why are Lab 3 results reproducible?”
 
-Keys/values use deterministic `mulberry32`; load and seed determine the vectors. Curve points average seeds `42`, `59`, and `76`. The cue button uses seed `1234`.
+Keys/values use deterministic `mulberry32`; load and seed determine the vectors. The curve is `runCapacityExperiment(dimension, loads, 42)` from the shared engine, which averages seeds `42`, `59`, and `76` at each load. The cue button recomputes the same deterministic curve for the current dimension and selected load; there is no separate random cue path.
 
 ### “What is actually precomputed?”
 

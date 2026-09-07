@@ -9,13 +9,12 @@ The browser experience opens with a deterministic toy simulation already running
 ## Submission status
 
 - **Local artifact:** implemented, tested, and buildable.
-- **Private GitHub review repository:** https://github.com/ISHPREET0101/synapse-memory-lab-dataforge-2026
-- **Public artifact URL:** **not deployed yet**.
-- **Public source repository:** **not published yet**.
+- **Public source repository:** [https://github.com/ISHPREET0101/synapse-memory-lab-dataforge-2026](https://github.com/ISHPREET0101/synapse-memory-lab-dataforge-2026)
+- **Public artifact URL:** **not deployed yet**. The included workflow `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages on every push to `main`; see [Deployment](#deployment) for the one-time enablement step and expected URL.
 - **Official BDH/BDH-CQ checkpoint:** **not run**. No live checkpoint is bundled or called.
 - **Evidence boundary:** the labs are local toy/abstracted computations; paper metrics and architecture properties are author-reported, not independently reproduced here.
 
-The private repository is available for team review; PS-1 still requires a public source repository and a no-sign-in public artifact. Do not replace the status above with placeholders presented as live links.
+The source repository is public; PS-1 still requires a verified no-sign-in public artifact. Do not replace the artifact status above with a placeholder presented as a live link; update it only after the deployed URL is opened and verified in a signed-out browser window.
 
 ## Audience, prerequisites, and learning objectives
 
@@ -185,6 +184,8 @@ The tests do **not** establish equation-level equivalence to all details of the 
 
 OpenAI Codex was used as an assistant during drafting and editing of code, explanatory prose, research organization, tests, and documentation. AI output was not treated as experimental evidence. The submitting team is responsible for checking the implementation, sources, licenses, and every claim, and must be able to derive and defend the system without relying on the assistant. Any later human reviewers, mentors, generators, or reused assets should be appended to this disclosure before submission.
 
+A follow-up revision was prepared with an AI pair-programming assistant at a team member's request: Lab 3 now reuses the shared retrieval engine instead of a parallel implementation, the judge-defense document was aligned with the shipped code, CI/Pages workflows were added, and submission-status wording was updated. The same verification and ownership duties apply to these changes.
+
 ## Credits and licenses
 
 The original project code, prose, and Canvas graphics are released under the MIT License in [`LICENSE`](LICENSE). The BDH equations and reported results are credited to their authors; citation does not relicense the papers. The Pathway reference repository is MIT-licensed, but this project is described as an independent implementation, not an official distribution.
@@ -197,16 +198,18 @@ See:
 
 ## Deployment
 
-The app is a static Vite build. Run `npm run build`, then publish the contents of `dist/` to a static host. `vite.config.ts` uses `base: './'`, so relative assets work from a project subpath (including GitHub Pages).
+The app is a static Vite build. `vite.config.ts` uses `base: './'`, so relative assets work from a project subpath (including GitHub Pages).
 
-Before declaring the submission deployed:
+**Automated deployment (included).** `.github/workflows/deploy.yml` installs, tests, builds, and publishes `dist/` to GitHub Pages on every push to `main`. One-time setup:
 
-1. publish the source repository publicly;
-2. configure the host to deploy `dist/` (or run `npm ci && npm run build` and use `dist` as the output directory);
-3. open the public artifact in a signed-out/private browser window;
-4. confirm all three labs move and controls recompute;
-5. confirm the source links and mobile layout;
-6. rerun `npm test` and `npm run build` from a clean checkout; and
-7. replace this README's status with the verified public artifact and repository URLs.
+1.  in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**;
+2.  push to `main` (or run the workflow manually from the Actions tab);
+3.  open the resulting URL — `https://ishpreet0101.github.io/synapse-memory-lab-dataforge-2026/` — in a signed-out/private browser window;
+4.  confirm all three labs move and controls recompute;
+5.  confirm the source links and mobile layout (a real 390 px smoke test);
+6.  rerun `npm ci && npm run check` from a clean checkout; and
+7.  replace this README's artifact status with the verified public URL.
 
-At present, deployment instructions are ready, but **there is no verified public deployment or public repository URL**.
+**Manual alternative:** run `npm ci && npm run build`, then publish the contents of `dist/` to any static host.
+
+At present, deployment is automated but not yet enabled: **there is no verified public deployment URL**.

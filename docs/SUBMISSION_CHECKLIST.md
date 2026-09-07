@@ -9,18 +9,20 @@
 - [x] Limitations, live/synthetic/precomputed labels, and model boundary are visible.
 - [x] Six recent primary papers plus the official Pathway derivation are mapped to claims.
 - [x] Source/license record and AI-assistance disclosure are present.
-- [x] One-page concept summary is 768 words and renders as one page.
+- [x] One-page concept summary (~770 words) renders as one page.
 - [x] Four-page technical blog PDF is generated.
 - [x] README includes setup, architecture, evidence ledger, limitations, and deployment instructions.
 - [x] `npm run check` passes 19 tests, strict typechecking, production build, asset checks, and mandatory-file validation.
 - [x] Desktop production preview and live controls were inspected.
 - [x] Focus trapping, focus restoration, Escape/arrow navigation, canvas alternatives, reduced-motion handling, and responsive CSS are implemented.
 - [x] Scoped security/privacy review found no validated vulnerabilities or secrets.
+- [x] CI workflow (`.github/workflows/ci.yml`) and Pages deploy workflow (`.github/workflows/deploy.yml`) are committed; they activate on the next push to `main`.
+- [x] Lab 3 renders the shared `engine/retrieval.ts` experiment (single source of truth; no duplicated statistics).
 
 ## Must be completed by the team before submission
 
-- [ ] Create a public GitHub repository and push this source package.
-- [ ] Deploy `dist/` to a public, no-sign-in URL.
+- [x] Public GitHub repository published: https://github.com/ISHPREET0101/synapse-memory-lab-dataforge-2026
+- [ ] Enable GitHub Pages once (repo Settings → Pages → Source: **GitHub Actions**); `.github/workflows/deploy.yml` then deploys `dist/` to a public, no-sign-in URL on every push to `main`.
 - [ ] Verify both URLs in a signed-out/private browser window.
 - [ ] Run a real 390 px mobile smoke test on the deployed URL.
 - [ ] Replace the “not deployed yet” status in `README.md` with verified URLs.

@@ -55,7 +55,7 @@ rho_t = gamma rho_(t-1) + x_t outer v*_t
 
 - **Lab 1 — observe writes.** A preset is already running. Update scale and decay alter the actual recurrence; speed changes only the timer. Neuron activity, raw write magnitude, and derived effective synapses are computed live.
 - **Lab 2 — prove the reordering.** A fixed `12 x 8` recurrent state and an explicit history sum evaluate the same decayed linear operation. The UI reports maximum absolute error. Causal softmax is a labeled, non-equivalent contrast.
-- **Lab 3 — expose interference.** Seeded unit key/value pairs are superposed in one `d x d` associative matrix. Recall is nearest-value accuracy; strongest-wrong cosine exposes the competing match. Results are generic toy behavior, not calibrated BDH capacity.
+- **Lab 3 — expose interference.** Seeded unit key/value pairs are superposed in one `d x d` associative matrix. Recall is nearest-value accuracy; the per-cue strongest-wrong cosine, averaged over cues and three seeds, exposes the competing match. Results are generic toy behavior, not calibrated BDH capacity.
 
 ## Invariants
 

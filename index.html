@@ -168,16 +168,16 @@
           This separate controlled toy stores random unit key→value pairs in one outer-product matrix:
           <span class="eq">M = Σ k<sub>i</sub> ⊗ v<sub>i</sub></span>, then reads
           <span class="eq">v̂<sub>i</sub> = k<sub>i</sub><sup>T</sup>M</span>. A cue is correct only when its
-          intended stored value is the nearest value by cosine similarity. The second curve reports the
-          strongest cosine found with any wrong stored value. Points are deterministic aggregate results
-          from three seeded trials, recomputed in the browser. This demonstrates cross-talk in this
+          intended stored value is the nearest value by cosine similarity. The second curve reports each
+          cue's strongest cosine to any wrong stored value, averaged over cues. Points are deterministic
+          aggregate results from three seeded trials, recomputed in the browser. This demonstrates cross-talk in this
           <strong>generic linear associative memory</strong>; it does not measure or predict BDH or BDH-CQ capacity.
         </p>
       </div>
       <div class="lab-grid">
         <figure class="panel panel-wide">
-          <figcaption>Nearest-neighbor accuracy (green) and maximum wrong-value cosine (dashed red) <span class="tag tag-live">live + synthetic</span></figcaption>
-          <canvas id="lab3-chart" aria-label="Nearest-neighbor retrieval accuracy and maximum wrong-value cosine by association load" aria-describedby="lab3-cue-out">Live two-series chart. Use the text result below for the selected load, accuracy, and strongest wrong-value cosine.</canvas>
+          <figcaption>Nearest-value accuracy (green) and mean strongest wrong-value cosine (dashed red) <span class="tag tag-live">live + synthetic</span></figcaption>
+          <canvas id="lab3-chart" aria-label="Nearest-value retrieval accuracy and mean strongest wrong-value cosine by association load" aria-describedby="lab3-cue-out">Live two-series chart. Use the text result below for the selected load, accuracy, and mean strongest wrong-value cosine.</canvas>
         </figure>
       </div>
       <div class="controls" role="group" aria-label="Lab 3 controls">
@@ -186,7 +186,7 @@
         </label>
         <label>stress-test load <input id="lab3-load" type="range" min="1" max="200" step="1" value="20" /> <span id="lab3-load-val">20</span></label>
         <button id="lab3-cue" class="btn" type="button">Re-run cue test</button>
-        <div class="readout" id="lab3-cue-out" role="status" aria-live="polite" aria-atomic="true">Waiting for the live nearest-neighbor cue test.</div>
+        <div class="readout" id="lab3-cue-out" role="status" aria-live="polite" aria-atomic="true">Waiting for the live nearest-value cue test.</div>
       </div>
       <p class="lab-insight" id="tour-3">
         <strong>Predict, then test:</strong> predict how the green accuracy and red wrong-match curve will
@@ -302,7 +302,7 @@
         <div class="limit-card"><h3>Positional structure is simplified</h3><p>The toy uses scalar decay γ as a
           controllable forgetting intervention. It does not implement or validate the paper's complete operator
           <span class="eq">U</span> or its positional variants.</p></div>
-        <div class="limit-card"><h3>Lab 3 is a separate abstraction</h3><p>Nearest-neighbor accuracy and maximum
+        <div class="limit-card"><h3>Lab 3 is a separate abstraction</h3><p>Nearest-value accuracy and mean strongest
           wrong-value cosine are measured for random associations in the implemented matrix. The curve is
           seed- and setup-dependent. It establishes neither a universal capacity threshold nor a BDH/BDH-CQ capacity result.</p></div>
         <div class="limit-card"><h3>Signs matter</h3><p>The toy's ReLU activity and readout are non-negative.
