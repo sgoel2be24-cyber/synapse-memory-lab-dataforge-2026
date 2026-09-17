@@ -1,4 +1,5 @@
 # Synapse Memory Lab
+ (**SELECTED FOR FINALS**)
 
 Synapse Memory Lab is a self-contained interactive visual essay for the DataForge 2026 Pathway Track. It teaches one falsifiable claim:
 
